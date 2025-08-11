@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interclasse 2025 - Emília Cabral Mota</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis atualizadas com nova paleta de cores */
+        :root {
+            --primary: #4361ee;
+            --secondary: #f72585;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #facc15;
+            --dark: #0f172a;
+            --light: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --header-height: 80px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --neon-glow: 0 0 10px rgba(76, 201, 240, 0.7), 0 0 20px rgba(76, 201, 240, 0.5);
+            --energy-color-1: #ff0080;
+            --energy-color-2: #ff8c00;
+            --energy-color-3: #00ffcc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0f1d, #1a2239, #0a0f1d);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(247, 37, 133, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(76, 201, 240, 0.15) 0%, transparent 30%);
+            z-index: -1;
+        }
+
+        /* Efeito de energia pulsante */
+        .energy-pulse {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: pulse 6s infinite;
+            filter: blur(50px);
+        }
+
+        .pulse-1 {
+            background: var(--energy-color-1);
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .pulse-2 {
+            background: var(--energy-color-2);
+            width: 400px;
+            height: 400px;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .pulse-3 {
+            background: var(--energy-color-3);
+            width: 350px;
+            height: 350px;
+            top: 40%;
+            right: 25%;
+            animation-delay: 4s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Header Premium */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 0 2rem;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--neon-glow);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(10deg) scale(1.1);
+            box-shadow: 0 0 20px rgba(76, 201, 240, 0.9);
+        }
+
+        .logo-text {
+            font-family: 'Righteous', cursive;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            text-shadow: var(--neon-glow);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 12px;
+            transition: var(--transition);
+            position: relative;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(76, 201, 240, 0.2);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section Premium */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1541252260730-0412e8e2108e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+            opacity: 0.15;
+            filter: blur(2px);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            padding-top: var(--header-height);
+        }
+
+        .hero h1 {
+            font-family: 'Righteous', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.1;
+            text-shadow: 0 5px 25px rgba(76, 201, 240, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 5px 25px rgba(76, 201, 240, 0.5); }
+            100% { text-shadow: 0 5px 40px rgba(76, 201, 240, 0.8); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 16px 42px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--neon-glow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 25px rgba(76, 201, 240, 0.9);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px 35px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            min-width: 180px;
+            transition: var(--transition);
+            box-shadow: var(--neon-glow);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            background: rgba(76, 201, 240, 0.15);
+            box-shadow: 0 15px 30px rgba(76, 201, 240, 0.4);
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: var(--neon-glow);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Seções gerais */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-family: 'Righteous', cursive;
+            font-size: 3rem;
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: var(--neon-glow);
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Cards de modalidades premium - com novas imagens */
+        .modalities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .modality-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .modality-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4), var(--neon-glow);
+        }
+
+        .modality-img {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .modality-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.8));
+        }
+
+        .modality-content {
+            padding: 30px;
+            color: var(--light);
+        }
+
+        .modality-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .modality-content p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .modality-stats {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(67, 97, 238, 0.15);
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Chaveamento Mata-Mata */
+        .bracket-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        .bracket {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            min-height: 600px;
+        }
+
+        .round {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            min-height: 100%;
+            padding: 0 30px;
+            position: relative;
+        }
+
+        .round-title {
+            text-align: center;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-shadow: var(--neon-glow);
+        }
+
+        .match {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            min-width: 250px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .match:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), var(--neon-glow);
+        }
+
+        .team {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team:last-child {
+            border-bottom: none;
+        }
+
+        .team-name {
+            font-weight: 500;
+        }
+
+        .team-score {
+            background: var(--secondary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .winner {
+            color: var(--success);
+            font-weight: 700;
+        }
+
+        .match-info {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* Conectores entre as rodadas */
+        .round:not(:last-child) .match::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 2px;
+            background: rgba(76, 201, 240, 0.5);
+            top: 50%;
+            right: -30px;
+            transform: translateY(-50%);
+        }
+
+        .round:not(:last-child) .match::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: rgba(76, 201, 240, 0.5);
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+        }
+
+        /* Nova seção: Galeria de Momentos */
+        .gallery-section {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 280px;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        
+        .gallery-caption {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Capitães por turma */
+        .captains-section {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .captains-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .captain-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .captain-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4), var(--neon-glow);
+        }
+
+        .captain-header {
+            background: linear-gradient(135deg, var(--secondary), #ff6b9c);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .captain-content {
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .team-photo {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            filter: grayscale(30%);
+            transition: all 0.5s ease;
+        }
+
+        .captain-card:hover .team-photo {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .captain-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin: -60px auto 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+            border: 3px solid white;
+        }
+
+        .captain-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .captain-team {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 15px;
+        }
+
+        .captain-modal {
+            display: inline-block;
+            background: rgba(76, 201, 240, 0.15);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+
+        /* Artilharia */
+        .artillery-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .artillery-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .artillery-table th {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .artillery-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .artillery-table td {
+            padding: 18px 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .artillery-table .highlight {
+            background: rgba(247, 37, 133, 0.15);
+            font-weight: 700;
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: flex-start;
+        }
+
+        .player-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .goals-count {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        /* Footer premium */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 5rem 2rem 2rem;
+            position: relative;
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            font-size: 1.7rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+        }
+
+        .contact span {
+            display: block;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(76, 201, 240, 0.15);
+            border-radius: 50%;
+            color: var(--accent);
+            font-size: 1.4rem;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 60px;
+            border-top: 1px solid var(--glass-border);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+        }
+
+        /* Animações */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            nav ul {
+                gap: 0.8rem;
+            }
+            
+            .bracket {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .round {
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 20px 0;
+                width: 100%;
+            }
+            
+            .match {
+                min-width: 200px;
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.8rem;
+                cursor: pointer;
+            }
+            
+            .stats-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .round {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Efeito de energia pulsante -->
+    <div class="energy-pulse">
+        <div class="pulse-circle pulse-1"></div>
+        <div class="pulse-circle pulse-2"></div>
+        <div class="pulse-circle pulse-3"></div>
+    </div>
+    
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="logo-text">INTERCLASSE 2025</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Início</a></li>
+                <li><a href="#bracket">Chaveamento</a></li>
+                <li><a href="#artillery">Artilharia</a></li>
+                <li><a href="#captains">Capitães</a></li>
+                <li><a href="#modalities">Modalidades</a></li>
+                <li><a href="#gallery">Galeria</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>INTERCLASSE 2025</h1>
+            <p>Competição saudável, espírito esportivo e muita diversão na Escola Emília Cabral Mota!</p>
+            <a href="#bracket" class="btn">Ver Chaveamento</a>
+            
+            <div class="stats-grid">
+                <div class="stat-item floating">
+                    <div class="stat-value">13</div>
+                    <div class="stat-label">Times</div>
+                </div>
+                <div class="stat-item floating" style="animation-delay: 0.5s;">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Modalidades</div>
+                </div>
+                <div class="stat-item floating" style="animation-delay: 1s;">
+                    <div class="stat-value">18+</div>
+                    <div class="stat-label">Jogos</div>
+                </div>
+                <div class="stat-item floating" style="animation-delay: 1.5s;">
+                    <div class="stat-value">120+</div>
+                    <div class="stat-label">Gols</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chaveamento Mata-Mata -->
+    <section id="bracket" class="section">
+        <div class="section-title">
+            <h2>Chaveamento</h2>
+            <p>Veja o caminho dos times no mata-mata da Interclasse</p>
+        </div>
+        
+        <div class="bracket-container">
+            <div class="bracket">
+                <!-- Rodada 1 - Preliminares -->
+                <div class="round">
+                    <div class="round-title">Preliminares</div>
+                    <div class="match">
+                        <div class="team">
+                            <div class="team-name">6º Regular</div>
+                            <div class="team-score">2</div>
+                        </div>
+                        <div class="team winner">
+                            <div class="team-name">7º Integral</div>
+                            <div class="team-score">5</div>
+                        </div>
+                        <div class="match-info">Jogo 1 - 10/05</div>
+                    </div>
+                    
+                    <div class="match">
+                        <div class="team">
+                            <div class="team-name">8º Regular</div>
+                            <div class="team-score">1</div>
+                        </div>
+                        <div class="team winner">
+                            <div class="team-name">9º Regular</div>
+                            <div class="team-score">3</div>
+                        </div>
+                        <div class="match-info">Jogo 2 - 10/05</div>
+                    </div>
+                    
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">6º Integral</div>
+                            <div class="team-score">4</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">7º Regular</div>
+                            <div class="team-score">2</div>
+                        </div>
+                        <div class="match-info">Jogo 3 - 11/05</div>
+                    </div>
+                </div>
+                
+                <!-- Rodada 2 - Quartas de Final -->
+                <div class="round">
+                    <div class="round-title">Quartas de Final</div>
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">9º Integral</div>
+                            <div class="team-score">5</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">7º Integral</div>
+                            <div class="team-score">1</div>
+                        </div>
+                        <div class="match-info">Jogo 4 - 17/05</div>
+                    </div>
+                    
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">1º Técnico</div>
+                            <div class="team-score">3</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">9º Regular</div>
+                            <div class="team-score">2</div>
+                        </div>
+                        <div class="match-info">Jogo 5 - 17/05</div>
+                    </div>
+                    
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">2º Tec/Reg</div>
+                            <div class="team-score">4</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">6º Integral</div>
+                            <div class="team-score">2</div>
+                        </div>
+                        <div class="match-info">Jogo 6 - 18/05</div>
+                    </div>
+                    
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">3º Regular</div>
+                            <div class="team-score">3</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">8º Integral</div>
+                            <div class="team-score">1</div>
+                        </div>
+                        <div class="match-info">Jogo 7 - 18/05</div>
+                    </div>
+                </div>
+                
+                <!-- Rodada 3 - Semifinais -->
+                <div class="round">
+                    <div class="round-title">Semifinais</div>
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">9º Integral</div>
+                            <div class="team-score">4</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">1º Técnico</div>
+                            <div class="team-score">2</div>
+                        </div>
+                        <div class="match-info">Jogo 8 - 24/05</div>
+                    </div>
+                    
+                    <div class="match">
+                        <div class="team">
+                            <div class="team-name">2º Tec/Reg</div>
+                            <div class="team-score">1</div>
+                        </div>
+                        <div class="team winner">
+                            <div class="team-name">3º Regular</div>
+                            <div class="team-score">3</div>
+                        </div>
+                        <div class="match-info">Jogo 9 - 24/05</div>
+                    </div>
+                </div>
+                
+                <!-- Rodada 4 - Final -->
+                <div class="round">
+                    <div class="round-title">Final</div>
+                    <div class="match">
+                        <div class="team winner">
+                            <div class="team-name">9º Integral</div>
+                            <div class="team-score">3</div>
+                        </div>
+                        <div class="team">
+                            <div class="team-name">3º Regular</div>
+                            <div class="team-score">1</div>
+                        </div>
+                        <div class="match-info">Jogo 10 - 31/05</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artilharia -->
+    <section id="artillery" class="section" style="background: rgba(0,0,0,0.3);">
+        <div class="section-title">
+            <h2>Artilharia</h2>
+            <p>Os maiores goleadores da Interclasse 2025</p>
+        </div>
+        
+        <div class="artillery-container">
+            <table class="artillery-table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Jogador</th>
+                        <th>Time</th>
+                        <th>Gols</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight">
+                        <td>1</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">YS</div>
+                                <span>Yago Soares</span>
+                            </div>
+                        </td>
+                        <td>9º Integral</td>
+                        <td class="goals-count">12</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">CR</div>
+                                <span>Carlos Rocha</span>
+                            </div>
+                        </td>
+                        <td>1º Técnico</td>
+                        <td class="goals-count">9</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">AS</div>
+                                <span>André Silva</span>
+                            </div>
+                        </td>
+                        <td>2º Tec/Reg</td>
+                        <td class="goals-count">8</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">LS</div>
+                                <span>Lucas Santos</span>
+                            </div>
+                        </td>
+                        <td>3º Regular</td>
+                        <td class="goals-count">7</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">MC</div>
+                                <span>Miguel Costa</span>
+                            </div>
+                        </td>
+                        <td>9º Integral</td>
+                        <td class="goals-count">6</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">FA</div>
+                                <span>Fernanda Alves</span>
+                            </div>
+                        </td>
+                        <td>8º Integral</td>
+                        <td class="goals-count">5</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">RM</div>
+                                <span>Rafael Mendes</span>
+                            </div>
+                        </td>
+                        <td>1º Técnico</td>
+                        <td class="goals-count">5</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>
+                            <div class="player-info">
+                                <div class="player-badge">PO</div>
+                                <span>Patrícia Oliveira</span>
+                            </div>
+                        </td>
+                        <td>7º Regular</td>
+                        <td class="goals-count">4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Capitães por Turma -->
+    <section id="captains" class="section">
+        <div class="section-title">
+            <h2>Capitães por Turma</h2>
+            <p>Os líderes das equipes da Interclasse 2025</p>
+        </div>
+        
+        <div class="captains-section">
+            <div class="captains-container">
+                <div class="captain-card">
+                    <div class="captain-header">9º Integral</div>
+                    <div class="captain-content">
+                        <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Time 9º Integral" class="team-photo">
+                        <div class="captain-avatar">YS</div>
+                        <div class="captain-name">Yago Soares</div>
+                        <div class="captain-team">Capitão Geral</div>
+                        <div>
+                            <span class="captain-modal">Futsal</span>
+                            <span class="captain-modal">Vôlei</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="captain-card">
+                    <div class="captain-header">1º Técnico</div>
+                    <div class="captain-content">
+                        <img src="https://images.unsplash.com/photo-1519311965067-36d3e5f33d39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Time 1º Técnico" class="team-photo">
+                        <div class="captain-avatar">MA</div>
+                        <div class="captain-name">Mariana Andrade</div>
+                        <div class="captain-team">Capitã</div>
+                        <div>
+                            <span class="captain-modal">Queimada</span>
+                            <span class="captain-modal">Peteca</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="captain-card">
+                    <div class="captain-header">2º Tec/Reg</div>
+                    <div class="captain-content">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Time 2º Tec/Reg" class="team-photo">
+                        <div class="captain-avatar">CA</div>
+                        <div class="captain-name">Carolina Alves</div>
+                        <div class="captain-team">Capitã</div>
+                        <div>
+                            <span class="captain-modal">Vôlei</span>
+                            <span class="captain-modal">Futsal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="captain-card">
+                    <div class="captain-header">3º Regular</div>
+                    <div class="captain-content">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Time 3º Regular" class="team-photo">
+                        <div class="captain-avatar">RS</div>
+                        <div class="captain-name">Rafael Silva</div>
+                        <div class="captain-team">Capitão</div>
+                        <div>
+                            <span class="captain-modal">Peteca</span>
+                            <span class="captain-modal">Queimada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modalidades com novas imagens -->
+    <section id="modalities" class="section" style="background: rgba(0,0,0,0.3);">
+        <div class="section-title">
+            <h2>Modalidades</h2>
+            <p>Os esportes que fazem parte da nossa competição</p>
+        </div>
+        <div class="modalities">
+            <div class="modality-card">
+                <div class="modality-img" style="background-image: url('https://images.unsplash.com/photo-1614632537197-38d0ccd9bd91?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="modality-content">
+                    <h3>Futsal</h3>
+                    <p>Competição acirrada entre as turmas na quadra principal. Partidas emocionantes com muita técnica e velocidade.</p>
+                    <div class="modality-stats">
+                        <div class="stat">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Times</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">10</div>
+                            <div class="stat-label">Jogos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Gols</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modality-card">
+                <div class="modality-img" style="background-image: url('https://images.unsplash.com/photo-1592656094267-764a45160876?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="modality-content">
+                    <h3>Vôlei</h3>
+                    <p>Jogos de alto nível com grandes rallies e defesas espetaculares. O esporte que exige trabalho em equipe.</p>
+                    <div class="modality-stats">
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Times</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Jogos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Sets</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modality-card">
+                <div class="modality-img" style="background-image: url('https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="modality-content">
+                    <h3>Peteca</h3>
+                    <p>Modalidade tradicional brasileira que exige agilidade e coordenação. Diversão garantida para todos.</p>
+                    <div class="modality-stats">
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Times</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Jogos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">320+</div>
+                            <div class="stat-label">Pontos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modality-card">
+                <div class="modality-img" style="background-image: url('https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="modality-content">
+                    <h3>Queimada</h3>
+                    <p>Jogo dinâmico e estratégico que desenvolve reflexos e trabalho em equipe. Emoção garantida em cada partida!</p>
+                    <div class="modality-stats">
+                        <div class="stat">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Times</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Jogos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">15+</div>
+                            <div class="stat-label">Eliminações</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nova seção: Galeria de Momentos -->
+    <section id="gallery" class="section">
+        <div class="section-title">
+            <h2>Momentos Marcantes</h2>
+            <p>Os melhores momentos da Interclasse 2025</p>
+        </div>
+        
+        <div class="gallery-section">
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Celebração do gol" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Celebração do Gol</div>
+                        <div class="gallery-caption">Equipe do 9º Integral comemora gol decisivo na semifinal</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jogo de queimada" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Queimada Intensa</div>
+                        <div class="gallery-caption">Partida emocionante entre 1º Técnico e 3º Regular</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Time de vôlei" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Defesa Espetacular</div>
+                        <div class="gallery-caption">Jogadora do 2º Tec/Reg em impressionante defesa</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Torcida organizada" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Torcida Animada</div>
+                        <div class="gallery-caption">Torcida do 8º Integral apoiando sua equipe</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cerimônia de premiação" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Premiação</div>
+                        <div class="gallery-caption">Entrega de medalhas aos destaques do torneio</div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519311965067-36d3e5f33d39?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Espírito esportivo" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">Espírito Esportivo</div>
+                        <div class="gallery-caption">Jogadores se cumprimentam após partida acirrada</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Interclasse 2025</h3>
+                <p>Competição esportiva que une todas as turmas da Escola Emília Cabral Mota em um evento cheio de energia, amizade e espírito esportivo.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <div class="contact">
+                    <span><i class="fas fa-map-marker-alt"></i> Rua da Escola, 123 - Bairro</span>
+                    <span><i class="fas fa-phone"></i> (11) 99999-9999</span>
+                    <span><i class="fas fa-envelope"></i> interclasse@emiliacabral.com</span>
+                    <span><i class="fas fa-user-tie"></i> Prof. Coordenador: Carlos Silva</span>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Patrocinadores</h3>
+                <p>Em breve anunciaremos nossos patrocinadores oficiais da Interclasse 2025!</p>
+                <button class="btn" style="margin-top: 20px; padding: 10px 25px; font-size: 1rem;">
+                    Seja um Patrocinador
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Interclasse - Escola Emília Cabral Mota. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px;">Desenvolvido com ❤️ pela turma do 9º Ano</p>
+        </div>
+    </footer>
+
+    <script>
+        // Efeito de rolagem suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animação ao rolar a página
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observar elementos para animação
+        document.querySelectorAll('.modality-card, .captain-card, .bracket-container, .artillery-table, .gallery-item').forEach(card => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(card);
+        });
+        
+        // Header com efeito de scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 23, 42, 0.98)';
+                header.style.boxShadow = '0 5px 25px rgba(0, 0, 0, 0.5)';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+                header.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.3)';
+            }
+        });
+    </script>
+</body>
+</html>
